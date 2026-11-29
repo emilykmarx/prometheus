@@ -75,6 +75,8 @@ RUN cd /usr/local/go && patch -p4 < /patches/go-inlibrary.patch
 # Build argmatch, keeping the stack log parser at the same relative path
 COPY golang.org-x-tools/gopls/conftamer/stacklog/ /golang.org-x-tools/gopls/conftamer/stacklog/
 COPY dump_ancestors/argmatch/ /dump_ancestors/argmatch/
+# (argmatch's -plumbing default: the conftamer checkout next to argmatch's)
+COPY conftamer/contexttrack/analysis/plumbing.json /conftamer/contexttrack/analysis/plumbing.json
 RUN cd /dump_ancestors/argmatch && go build -o argmatch .
 # Copy in local Prom source, and the UI assets built above
 COPY prometheus/ /src/
